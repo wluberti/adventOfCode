@@ -147,9 +147,9 @@ class Hand {
     }
 
     public static function compareLetter(string $letter1, string $letter2): int {
-        global $order;
-        $indexA = array_search($letter1, $order);
-        $indexB = array_search($letter2, $order);
+        global $pages;
+        $indexA = array_search($letter1, $pages);
+        $indexB = array_search($letter2, $pages);
 
         return $indexB <=> $indexA;
     }

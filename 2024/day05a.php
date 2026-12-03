@@ -1,49 +1,46 @@
 <?php
 
-//$data = file(__DIR__ . '/day05_input.txt');
-$data = file(__DIR__ . '/day05_input_example.txt');
+$data = file(__DIR__ . '/day05_input.txt');
+//$data = file(__DIR__ . '/day05_input_example.txt');
 $total = 0;
 
 // Filter the input
 foreach ($data as $line) {
-    if(strpos($line, '|') !== false) {
-        list($before, $after) = explode('|', trim($line));
-        $rules[$before][] = $after;
-    } elseif (strpos($line, ',') !== false) {
-        $sequences[] = explode(',', trim($line));
+    if(str_contains($line, '|')) {
+        $rules[] = array_map('intval', explode('|', trim($line)));
+    } elseif (str_contains($line, ',')) {
+        $updates[] = array_map('intval', explode(',', trim($line)));
     }
 }
 
-print_r($rules);
-//print_r($sequences);
+//print_r($rules);
+//print_r($updates);
 
-die();
+function isValidUpdate($rules, $update) {
+    $positions = array_flip($update); // Map page number to its position in the update
 
-function findRule(int $page): array {
-    global $rules;
-    foreach ($rules as $rule) {
-        if (!array_key_exists($item, $rules)) { continue; }
-
-        $violates[] = $rules[$item];
-    }
-    return $violates;
-}
-
-function checkSequence(array $sequence) {
-    global $rules;
-    $violates = [];
-
-    // find appropriate rules
-
-    for ($i = 0; $i < count($sequence); $i++) {
-
+    foreach ($rules as [$before, $after]) {
+        if (isset($positions[$before]) && isset($positions[$after])) {
+            if ($positions[$before] > $positions[$after]) {
+                return false; // Rule violated
+            }
+        }
     }
 
+    return true;
 }
 
-foreach ($sequences as $order) {
-    if (checkSequence($order, $rules)) {
-        print_r($order);
-        print('-----------------------' . PHP_EOL);
+function findMiddlePage($update) {
+    $middleIndex = intdiv(count($update), 2);
+    return $update[$middleIndex];
+}
+
+$sumOfMiddlePages = 0;
+
+foreach ($updates as $update) {
+    if (isValidUpdate($rules, $update)) {
+        $sumOfMiddlePages += findMiddlePage($update);
     }
 }
+
+print($sumOfMiddlePages . PHP_EOL);
