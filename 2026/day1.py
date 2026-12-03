@@ -1,7 +1,6 @@
 #! /usr/bin/env python3
 
 from collections import Counter
-from pprint import pprint as pp
 
 with open('day1_input.txt', 'r') as f:
     data = list(map(int, f))
